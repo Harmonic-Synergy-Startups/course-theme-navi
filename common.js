@@ -5,6 +5,7 @@
   // 3つの特典ページは同じドメインなので、この記録は②①③で共通。
   var OPTIN = "https://www.hsstartups.com/funnel001/opt_in_from_webiner001", DIRECT = "https://www.hsstartups.com/funnel001/free-present-webiner001", kindle = false;
   try {
+    if (/[?&]from=note(&|$)/.test(location.search)) localStorage.removeItem("hss_from_kindle");
     if (/[?&]from=(member|kindle)(&|$)/.test(location.search)) localStorage.setItem("hss_from_kindle", "1");
     kindle = localStorage.getItem("hss_from_kindle") === "1";
   } catch (e) {}
