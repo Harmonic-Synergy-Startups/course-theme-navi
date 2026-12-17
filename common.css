@@ -1,0 +1,64 @@
+:root{
+  --bg:#f8f4ee; --card:#ffffff; --ink:#3d3a36; --sub:#7a736b; --line:#e7dfd4;
+  --accent:#6f9a8d; --accent-dark:#557d71; --accent-soft:#e6f0ec;
+  --warm:#d9a06b; --warm-dark:#c88b55; --warm-soft:#fbeee0;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;
+  line-height:1.9; font-size:16px; -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:680px;margin:0 auto;padding:24px 16px 48px}
+header.brand{text-align:center;color:var(--sub);font-size:13px;letter-spacing:.08em;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 22px;box-shadow:0 4px 18px rgba(80,60,40,.06);margin-bottom:22px}
+h1{font-size:25px;line-height:1.5;margin:4px 0 12px;text-align:center}
+h2{font-size:21px;line-height:1.5;margin:0 0 14px}
+h3{font-size:17px;margin:22px 0 8px;color:var(--accent-dark)}
+.subtitle{text-align:center;color:var(--accent-dark);font-weight:500;font-size:15px;margin:0 0 18px}
+.eyecatch{display:block;width:100%;height:auto;border-radius:14px;margin:0 0 22px}
+p{margin:0 0 1em}
+.note{font-size:13px;color:var(--sub)}
+.center{text-align:center}
+a{color:var(--accent-dark)}
+ul,ol{margin:0 0 1em;padding-left:1.4em}
+li{margin-bottom:.35em}
+.btn{
+  display:block;width:100%;border:0;border-radius:999px;cursor:pointer;text-align:center;text-decoration:none;
+  font:inherit;font-weight:700;font-size:17px;padding:15px 20px;line-height:1.5;
+  background:var(--accent);color:#fff;transition:background .15s, transform .1s;
+}
+.btn:hover{background:var(--accent-dark)}
+.btn:active{transform:scale(.98)}
+.btn.warm{background:var(--warm)}
+.btn.warm:hover{background:var(--warm-dark)}
+.btn.line{background:#fff;color:var(--accent-dark);border:2px solid var(--accent);padding:12px 18px;font-size:16px}
+.btn.line:hover{background:var(--accent-soft)}
+.btns{display:grid;gap:10px;margin:12px 0}
+.ai-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 6px}
+.ai-btns .btn{font-size:14px;padding:11px 6px}
+@media (max-width:440px){.ai-btns{grid-template-columns:1fr}}
+.prompt-box{margin:14px 0 0}
+.prompt-box summary{cursor:pointer;color:var(--accent-dark);font-size:14px}
+.prompt-box textarea{
+  width:100%;height:260px;margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:12px;
+  font:13px/1.7 "Hiragino Sans","Yu Gothic",sans-serif;color:var(--ink);background:#fffdf9;resize:vertical;
+}
+.steps{list-style:none;padding:0;counter-reset:n;margin:0 0 1em}
+.steps li{counter-increment:n;display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.steps li::before{
+  content:counter(n);flex:none;width:30px;height:30px;border-radius:50%;margin-top:2px;
+  display:grid;place-items:center;background:var(--warm);color:#fff;font-weight:700;font-size:15px;
+}
+.tips{background:var(--accent-soft);border-radius:14px;padding:14px 18px 6px;margin:0 0 1em}
+.tips li{margin-bottom:.5em}
+.box-warm{background:var(--warm-soft);border-radius:14px;padding:16px 18px;margin:0 0 1em}
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;
+  padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:10;
+}
+.toast.show{opacity:1}
+footer.site{text-align:center;font-size:12px;color:var(--sub);margin-top:24px}
+footer.site a{color:var(--sub)}

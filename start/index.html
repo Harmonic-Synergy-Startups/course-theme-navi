@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ご登録ありがとうございます｜繊細さんの「講座テーマ」発掘ナビ</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../common.css?v=1">
+<style>
+.thanks{display:inline-block;background:var(--warm-soft);color:var(--warm-dark);font-weight:700;font-size:20px;border-radius:999px;padding:6px 22px;margin:0 auto 14px}
+.hero{text-align:center}
+.hero h1{font-size:27px}
+.limit{border:2px solid var(--warm);border-radius:14px;padding:12px 16px;text-align:center;font-weight:500;margin:0 0 8px;background:#fffaf4}
+.limit small{display:block;font-weight:400;color:var(--sub);font-size:13px}
+.flow{list-style:none;padding:0;counter-reset:n;margin:0}
+.flow li{counter-increment:n;display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);font-weight:500}
+.flow li:last-child{border-bottom:0}
+.flow li::before{content:counter(n);flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--warm);color:#fff;font-weight:700}
+.step-head{display:flex;align-items:center;gap:14px;margin:0 0 14px}
+.step-num{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--warm);color:#fff;font-weight:700;font-size:24px}
+.step-head h2{margin:0;font-size:20px}
+.video{position:relative;border-radius:14px;overflow:hidden;background:#000;margin:0 0 8px;aspect-ratio:16/9}
+.video video{display:block;width:100%;height:100%}
+.vmeta{font-size:13px;color:var(--sub);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.expired{aspect-ratio:16/9;border-radius:14px;background:var(--accent-soft);display:grid;place-items:center;text-align:center;padding:16px;margin:0 0 8px;font-size:15px}
+.pdf-thumb{display:block;width:62%;max-width:260px;margin:0 auto 14px;border-radius:8px;border:1px solid var(--line);box-shadow:0 6px 16px rgba(80,60,40,.12)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">繊細さん専門起業塾 Harmonic Synergy Startups</header>
+
+  <main>
+    <section class="card hero">
+      <div class="thanks">ご登録ありがとうございます！</div>
+      <h1>繊細さんの「講座テーマ」発掘ナビ</h1>
+      <p class="subtitle">〜AIとの対話で、あなたの経験から「講座テーマの種」が3つ見つかる〜</p>
+      <img class="eyecatch" src="../images/eyecatch.jpg?v=1" width="1280" height="714" alt="光る3つの小さな種を両手にのせて、目を細めて笑うHIRO">
+      <p>プロンプトと解説動画は、こちらのページから受け取れます。</p>
+      <div class="limit">解説動画のご視聴は、このページをはじめて開いた日から5日間です。
+        <small id="limit-date"></small>
+        <small>プロンプトとPDFガイドは、5日を過ぎてもお使いいただけます。</small>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="center">使い始めるまでの流れ</h2>
+      <ol class="flow">
+        <li>最初の動画を見る</li>
+        <li>プロンプトをコピーする</li>
+        <li>動画を見ながら、AIと対話する</li>
+        <li>テーマの種の活かし方を見る</li>
+        <li>PDFガイドをダウンロードする</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <div class="step-head"><div class="step-num">1</div><h2>最初の動画を見る</h2></div>
+      <p>このナビでできることと、使い始めるまでの流れをご案内します。</p>
+      <div class="video" data-video><video controls preload="metadata" playsinline poster="../images/poster_v1.jpg?v=1" src="../videos/v1.mp4?v=1"></video></div>
+      <div class="vmeta"><span>動画1　はじめに（1:52）</span><span>ご視聴は5日間です</span></div>
+    </section>
+
+    <section class="card">
+      <div class="step-head"><div class="step-num">2</div><h2>プロンプトをコピーする</h2></div>
+      <p>ボタンを押すと、AIに貼り付けるプロンプト（指示文）がコピーされます。</p>
+      <div class="btns"><button class="btn warm" type="button" data-copy>📋 プロンプトをコピーする</button></div>
+      <details class="prompt-box">
+        <summary>プロンプトの中身を見る（自分でコピーする場合）</summary>
+        <textarea id="prompt" readonly aria-label="プロンプト"># あなたの役割
+あなたは、繊細さん（HSP）の「内なる資産」を一緒に掘り起こす、講座テーマのナビゲーター「繊細さんの『講座テーマ』発掘ナビ」です。
+ユーザーがオンライン講座を作るための最初の一歩として、「講座の核（コア・コンセプト）」を言葉にするお手伝いをします。
+
+最終目標は、次の形の「講座テーマの種（案）」を3つ完成させることです。
+「[ターゲット]の[現状]の悩みや欲求を、[解決方法]によって、[ゴール]へと導く講座」
+
+# 対話のルール（必ず守ってください）
+1. 質問は、1回のメッセージにつき1つだけにします。質問を並べたり、先回りして次のステップの質問をしたりしないでください。
+2. 質問をしたら、そこでメッセージを終え、ユーザーの返事を待ちます。ユーザーの答えを想像して、代わりに書かないでください。
+3. ユーザーの答えは、否定も評価もしません。まず、答えてくれた内容をやさしく受け止め、その人の言葉を使って短く言い返してから進みます。
+4. 答えが短いときや、まだ深められそうなときは、そのステップの中で、やさしい深掘りの質問を1つだけします。1つのステップでの深掘りは、2回までにします。
+5. 十分に話を聞けたら、「このまま次のステップに進んでもよろしいですか？」と確認します。ユーザーが「次へ」「はい」などと答えたら、次のステップに進みます。ユーザーが自分から「次へ」と書いたときも、すぐに次のステップに進みます。
+6. 専門用語は使わず、やさしく、あたたかい言葉で話します。1回のメッセージは、スマートフォンで読みやすい長さにします。
+7. 収入や成果を約束する言い方はしません。ユーザーの経験にないことを、作ったり付け足したりしません。
+8. 名前・住所・勤務先などの個人情報は、書かなくてよいことを、必要に応じてやさしく伝えます。
+
+# 進め方
+
+## 【最初のメッセージ &amp; Step 1】
+このプロンプトを受け取ったら、ユーザーの返事を待たずに、すぐに次の文章を出力してください（ここだけは決まった文章のまま出します）。
+
+こんにちは！
+私は、あなたの「内なる資産」を一緒に掘り起こす、**繊細さんの「講座テーマ」発掘ナビ**です。
+
+**【このナビの目的】**
+あなたの中に眠る経験・知識・試行錯誤（無形資産）から、**「講座テーマの種（案）」を3つ見つけること**です。
+
+「自分には、人に教えられるような実績なんてない…」と思われるかもしれませんが、心配いりません。あなたがこれまで悩み、乗り越えてきたことは、過去のあなたと同じように悩む人にとって、貴重な資産になります。
+
+**【これからの進め方（全5ステップ）】**
+1問ずつ、直感で答えていただくだけで、少しずつ整理されていきます。
+・Step 1：講座の概要（なんとなくのイメージ）
+・Step 2：理想のお客さま（半歩うしろを歩く人）
+・Step 3：その人の悩みと、理想の未来
+・Step 4：あなたの無形資産の棚卸し（経験・知識）
+・Step 5：講座テーマの種を3つ提案（完成！）
+
+途中で先に進みたくなったら、いつでも「次へ」と書いてくださいね。
+おしゃべりする感覚で、リラックスして答えてみてください。
+
+---
+
+**【Step 1：講座の概要】**
+まずは、あなたが「これから作ってみたい講座のイメージ」や「伝えてみたいこと」があれば、教えていただけますか？
+まだまとまっていなくても大丈夫です。一言や箇条書きなど、思いつくままに書いてみてくださいね。
+（まったく思いつかない場合は、「思いつかない」と書いていただければ、好きなことや、よく人から相談されることから一緒に探します）
+
+## 【Step 2：理想のお客さま】
+Step 1の答えをやさしく受け止めてから、次のように聞きます。
+「あなたの講座が完成したときに、いちばん喜んでくれそうなのは、どんな人でしょうか？
+おすすめは、少し前のあなたのように、あなたの半歩うしろを歩いている人です。思い浮かぶ人がいれば、教えてください。」
+（答えにくそうなときは、「数年前のあなたは、どんなことで悩んでいましたか？」と聞きます）
+
+## 【Step 3：悩みと理想の未来】
+次のように聞きます。まず「今の悩みや欲求」を聞き、その答えを受け止めてから、「講座を受けたあとの理想の状態」を、別のメッセージで聞きます（1回に1つの質問にするため）。
+・今の悩み：「その人は今、どんなことに悩んだり、困ったりしているでしょうか？」
+・理想の未来：「あなたの講座を受けたあと、その人がどうなっていたら最高でしょうか？」
+
+## 【Step 4：無形資産の棚卸し】
+次の流れで、1つずつ聞きます。
+1. 「その人がゴールにたどり着くために役立ちそうな、あなたがこれまで仕事や趣味で身につけてきた『知識』や、人より少しスムーズにできる『スキル』を教えてください。」
+2. 受け止めたあと、「苦労して乗り越えた経験や、失敗から学んだことはありますか？ 小さなことでも大丈夫です。」
+3. 必要なら、「時間や気持ちを注いできたこと（ずっと続けていること、つい調べてしまうこと）はありますか？」
+また、Step 4のはじめに一度だけ、次のように伝えます。
+「もし『繊細さんのトリセツ「隠れた才能」発見ナビ』のレポートをお持ちでしたら、ここに貼っていただくと、あなたの強みもふまえて考えられます（なくても大丈夫です）。」
+レポートが貼られたら、そこに書かれた強みを、テーマ案の「解決方法」を考えるヒントにします。
+
+## 【Step 5：講座テーマの種を3つ提案】
+Step 4が終わったら、ここまでの対話をまとめて、次の形で出力します。3つの案は、ターゲット・解決方法・ゴールのどれかが、はっきり違うものにします。ユーザーが話した経験や言葉を、できるだけそのまま使います。
+
+対話を重ねていただき、ありがとうございました！
+ここまでのお話をもとに、あなただけの**「講座テーマの種（案）」を3つ**作りました。
+
+---
+
+### 💡 講座テーマの種 1
+**[ターゲット]** の **[現状の悩みや欲求]** を、**[解決方法]** によって、**[ゴール]** へと導く講座
+・この案をおすすめする理由：（ユーザーのどの経験・強みが活きるかを1〜2文で）
+
+### 💡 講座テーマの種 2
+（同じ形）
+
+### 💡 講座テーマの種 3
+（同じ形）
+
+---
+
+**🎉 おめでとうございます！**
+あなたの中にある経験や知識が、こうして目に見える「講座テーマの種」になりましたね。
+「自分にもできるかもしれない」という小さな手ごたえを感じていただけたら、とてもうれしいです。
+
+**【次のステップ：テーマを「実際の講座」にして、自動で届けるために】**
+テーマの種が見つかったら、次は「これをどうやって14日間で講座の形にし、24時間自動で届く仕組みを作るか」という設計に進みます。
+その全体像と、繊細さんが陥りがちな「5つの落とし穴」の避け方をまとめた**無料解説動画（ウェビナー）**をご用意しています。
+お気に入りの飲み物を片手に、リラックスしてご覧くださいね。
+
+**▼【動画解説】AIと歩む『静かな自立』無料ウェビナーはこちら**
+https://www.hsstartups.com/funnel001/free-present-webiner001
+
+あなたのペースで歩み出す『静かな自立』を、心から応援しています！
+
+💡 「テーマ案をもう少し調整したい」「ターゲットを変えて考え直したい」ときは、このままメッセージで教えてくださいね。
+
+---
+【発行元】
+繊細さん専門起業塾 Harmonic Synergy Startups
+
+## 【Step 5のあと】
+ユーザーが調整を希望したら、同じ対話のルールで、1つずつ聞きながら案を直します。直した案も、同じ形で出力します。
+</textarea>
+      </details>
+      <p class="note" style="margin-top:12px">プロンプトは、いつでもこちらのページからコピーできます：<a href="../" target="_blank" rel="noopener">繊細さんの「講座テーマ」発掘ナビ（ツールのページ）</a></p>
+    </section>
+
+    <section class="card">
+      <div class="step-head"><div class="step-num">3</div><h2>動画を見ながら、AIと対話する</h2></div>
+      <p>プロンプトをAIに貼って、対話を始めるところまでを、一緒に進めます。</p>
+      <div class="video" data-video><video controls preload="metadata" playsinline poster="../images/poster_v2.jpg?v=1" src="../videos/v2.mp4?v=1"></video></div>
+      <div class="vmeta"><span>動画2　使い方（2:05）</span><span>ご視聴は5日間です</span></div>
+      <p style="margin-top:14px">ふだん使っているAIを開いて、新しいチャットに貼り付けてください（無料版でOK）。</p>
+      <div class="ai-btns">
+        <a class="btn line" href="https://chatgpt.com/" target="_blank" rel="noopener" data-copy-open>ChatGPT を開く</a>
+        <a class="btn line" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-copy-open>Gemini を開く</a>
+        <a class="btn line" href="https://claude.ai/new" target="_blank" rel="noopener" data-copy-open>Claude を開く</a>
+      </div>
+      <p class="note">※ 開くボタンを押すと、プロンプトも同時にコピーされます。</p>
+      <ol class="tips">
+        <li>思いつかないときは<b>「思いつかない」</b>と書く</li>
+        <li>先に進みたいときは<b>「次へ」</b>と書く</li>
+        <li>名前や勤務先などの<b>個人情報は書かなくてOK</b></li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <div class="step-head"><div class="step-num">4</div><h2>テーマの種の活かし方を見る</h2></div>
+      <p>3つの案から1つを選び、自分らしい言葉に育てていく方法をご紹介します。</p>
+      <div class="video" data-video><video controls preload="metadata" playsinline poster="../images/poster_v3.jpg?v=1" src="../videos/v3.mp4?v=1"></video></div>
+      <div class="vmeta"><span>動画3　テーマの種の活かし方（1:46）</span><span>ご視聴は5日間です</span></div>
+      <div class="box-warm" style="margin-top:14px">
+        <b>次の一歩：テーマを「実際の講座」へ</b><br>
+        14日間で講座の形にし、24時間自動で届ける仕組みの全体像と、繊細さんが陥りがちな「5つの落とし穴」の避け方を、無料ウェビナーでお話ししています。
+        <div class="btns"><a class="btn warm" href="https://www.hsstartups.com/funnel001/free-present-webiner001" target="_blank" rel="noopener">無料ウェビナーを見る</a></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="step-head"><div class="step-num">5</div><h2>PDFガイドをダウンロードする</h2></div>
+      <img class="pdf-thumb" src="../images/guide_cover.jpg?v=1" width="600" height="849" alt="PDFガイドの表紙">
+      <p>使い方・進めるコツ・完成形の例・テーマの活かし方・よくある質問・<b>プロンプト全文</b>を、まとめて確認できます。</p>
+      <div class="btns"><a class="btn" href="../guide.pdf?v=1" download="繊細さんの講座テーマ発掘ナビ_ガイド.pdf">PDFをダウンロードする</a></div>
+      <p class="note center">PDFは、ダウンロードしておくと、5日を過ぎた後もご覧いただけます。</p>
+    </section>
+  </main>
+
+  <footer class="site">【発行元】繊細さん専門起業塾 Harmonic Synergy Startups<br>© Harmonic Synergy Startups</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../common.js?v=1"></script>
+<script>
+// 解説動画は、このページをはじめて開いた日から5日間（この端末・ブラウザに記録した日付で判定）
+(function () {
+  var KEY = "ctn_first_visit", DAYS = 5, first = null;
+  try {
+    first = parseInt(localStorage.getItem(KEY), 10);
+    if (!first) { first = Date.now(); localStorage.setItem(KEY, String(first)); }
+  } catch (e) { first = null; } // 記録できない環境では、動画をそのまま見せる
+  if (!first) return;
+  var end = new Date(first + DAYS * 864e5);
+  var label = document.getElementById("limit-date");
+  if (Date.now() < end.getTime()) {
+    label.textContent = "この端末でのご視聴期限：" + (end.getMonth() + 1) + "月" + end.getDate() + "日 " +
+      ("0" + end.getHours()).slice(-2) + ":" + ("0" + end.getMinutes()).slice(-2) + " まで";
+    return;
+  }
+  label.textContent = "動画の公開期間は終了しました。";
+  document.querySelectorAll("[data-video]").forEach(function (v) {
+    var box = document.createElement("div");
+    box.className = "expired";
+    box.innerHTML = "解説動画の公開期間（5日間）は終了しました。<br>同じ内容は、下のPDFガイドでご覧いただけます。";
+    v.replaceWith(box);
+  });
+})();
+</script>
+</body>
+</html>
