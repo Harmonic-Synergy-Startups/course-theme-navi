@@ -1,11 +1,11 @@
 // プロンプトのコピーと、AIを開くボタン（ページ内の <textarea id="prompt"> の中身を使う）
 (function () {
   // どこから来たかで、ウェビナーの行き先を切り替える。
-  // Kindle読者（まとめページから ?from=kindle で来た人）は登録済みなので直接ウェビナーへ。それ以外（noteなど）は登録ページへ。
+  // Kindle読者（まとめページから ?from=member（旧 ?from=kindle も可） で来た人）は登録済みなので直接ウェビナーへ。それ以外（noteなど）は登録ページへ。
   // 3つの特典ページは同じドメインなので、この記録は②①③で共通。
   var OPTIN = "https://www.hsstartups.com/funnel001/opt_in_from_webiner001", DIRECT = "https://www.hsstartups.com/funnel001/free-present-webiner001", kindle = false;
   try {
-    if (/[?&]from=kindle(&|$)/.test(location.search)) localStorage.setItem("hss_from_kindle", "1");
+    if (/[?&]from=(member|kindle)(&|$)/.test(location.search)) localStorage.setItem("hss_from_kindle", "1");
     kindle = localStorage.getItem("hss_from_kindle") === "1";
   } catch (e) {}
   if (kindle) {
