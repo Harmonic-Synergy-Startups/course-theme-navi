@@ -1,5 +1,16 @@
 // プロンプトのコピーと、AIを開くボタン（ページ内の <textarea id="prompt"> の中身を使う）
 (function () {
+  // どこから来たかで、ウェビナーの行き先を切り替える。
+  // Kindle読者（まとめページから ?from=kindle で来た人）は登録済みなので直接ウェビナーへ。それ以外（noteなど）は登録ページへ。
+  // 3つの特典ページは同じドメインなので、この記録は②①③で共通。
+  var OPTIN = "https://www.hsstartups.com/funnel001/opt_in_from_webiner001", DIRECT = "https://www.hsstartups.com/funnel001/free-present-webiner001", kindle = false;
+  try {
+    if (/[?&]from=kindle(&|$)/.test(location.search)) localStorage.setItem("hss_from_kindle", "1");
+    kindle = localStorage.getItem("hss_from_kindle") === "1";
+  } catch (e) {}
+  if (kindle) {
+    document.querySelectorAll("a[data-webinar]").forEach(function (a) { a.href = DIRECT; });
+  }
   function toast(msg) {
     var t = document.getElementById("toast");
     if (!t) return;
@@ -18,7 +29,7 @@
   function copyPrompt(okMsg) {
     var el = document.getElementById("prompt");
     if (!el) return;
-    var text = el.value;
+    var text = kindle ? el.value.split(OPTIN).join(DIRECT) : el.value;
     var done = function () { toast(okMsg || "コピーしました。AIのチャット欄に貼り付けてください"); };
     var fail = function () {
       if (fallbackCopy(text)) { done(); return; }
